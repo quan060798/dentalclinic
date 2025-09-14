@@ -44,8 +44,12 @@ Route::middleware('auth')->group(function () {
     Route::put('/appointments/{appointment}', [AppointmentController::class, 'update'])->name('appointments.update');
 
     // Payment routes
+    Route::get('/payments/demo', function () {
+        return view('payments.demo');
+    })->name('payments.demo');
     Route::get('/payments/{appointment}', [PaymentController::class, 'show'])->name('payments.show');
     Route::post('/payments/{payment}/process', [PaymentController::class, 'process'])->name('payments.process');
+    Route::post('/payments/confirm', [PaymentController::class, 'confirmPayment'])->name('payments.confirm');
 
     // Admin-only payment routes
     Route::middleware('role:admin')->group(function () {

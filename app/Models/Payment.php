@@ -13,6 +13,8 @@ class Payment extends Model
         'appointment_id',
         'amount',
         'status',
+        'stripe_payment_intent_id',
+        'paid_at',
     ];
 
     /**
@@ -20,6 +22,7 @@ class Payment extends Model
      */
     protected $casts = [
         'amount' => 'decimal:2',
+        'paid_at' => 'datetime',
     ];
 
     /**

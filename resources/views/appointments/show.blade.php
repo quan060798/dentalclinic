@@ -77,14 +77,18 @@
                     </div>
                     <div class="d-flex justify-content-between mb-3">
                         <span>Status:</span>
-                        <span class="badge bg-{{ $appointment->payment->status === 'paid' ? 'success' : 'warning' }}">
+                        <span class="badge bg-{{
+                            $appointment->payment->status === 'paid' ? 'success' :
+                            ($appointment->payment->status === 'failed' ? 'danger' : 'warning')
+                        }}">
                             {{ ucfirst($appointment->payment->status) }}
                         </span>
                     </div>
 
-                    @if($appointment->payment->status === 'pending' && auth()->user()->isPatient())
-                        <a href="{{ route('payments.show', $appointment) }}" class="btn btn-success w-100">
-                            <i class="fas fa-credit-card me-2"></i>Make Payment
+                    @if(($appointment->payment->status === 'pending' || $appointment->payment->status === 'failed') && auth()->user()->isPatient())
+                        <a href="{{ route('payments.show', $appointment) }}" class="btn btn-{{ $appointment->payment->status === 'failed' ? 'danger' : 'success' }} w-100">
+                            <i class="fas fa-credit-card me-2"></i>
+                            {{ $appointment->payment->status === 'failed' ? 'Retry Payment' : 'Make Payment' }}
                         </a>
                     @endif
                 </div>

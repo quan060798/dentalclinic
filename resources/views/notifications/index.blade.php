@@ -53,7 +53,7 @@
                                 <form method="POST" action="{{ route('notifications.destroy', $notification) }}" class="d-inline">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="dropdown-item text-danger" 
+                                    <button type="submit" class="dropdown-item text-danger"
                                             onclick="return confirm('Are you sure you want to delete this notification?')">
                                         <i class="fas fa-trash me-2"></i>Delete
                                     </button>
@@ -65,7 +65,7 @@
             </div>
         @endforeach
     </div>
-    
+
     <!-- Pagination -->
     <div class="d-flex justify-content-center mt-4">
         {{ $notifications->links() }}

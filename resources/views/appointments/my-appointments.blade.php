@@ -19,10 +19,10 @@
                 <div class="card h-100">
                     <div class="card-header d-flex justify-content-between align-items-center">
                         <h6 class="mb-0">{{ $appointment->service->name }}</h6>
-                        <span class="badge bg-{{ 
-                            $appointment->status === 'completed' ? 'success' : 
-                            ($appointment->status === 'cancelled' ? 'danger' : 
-                            ($appointment->status === 'confirmed' ? 'primary' : 'warning')) 
+                        <span class="badge bg-{{
+                            $appointment->status === 'completed' ? 'success' :
+                            ($appointment->status === 'cancelled' ? 'danger' :
+                            ($appointment->status === 'confirmed' ? 'primary' : 'warning'))
                         }}">
                             {{ ucfirst($appointment->status) }}
                         </span>
@@ -36,7 +36,7 @@
                             <i class="fas fa-clock me-2 text-primary"></i>
                             {{ $appointment->appointment_date->format('H:i') }}
                         </div>
-                        
+
                         @if(auth()->user()->isPatient() && $appointment->doctor)
                             <div class="mb-2">
                                 <i class="fas fa-user-md me-2 text-primary"></i>
@@ -48,14 +48,14 @@
                                 {{ $appointment->patient->name }}
                             </div>
                         @endif
-                        
+
                         @if($appointment->notes)
                             <div class="mb-2">
                                 <i class="fas fa-sticky-note me-2 text-primary"></i>
                                 <small class="text-muted">{{ Str::limit($appointment->notes, 50) }}</small>
                             </div>
                         @endif
-                        
+
                         @if($appointment->payment)
                             <div class="mb-2">
                                 <i class="fas fa-credit-card me-2 text-primary"></i>
@@ -70,17 +70,17 @@
                             <a href="{{ route('appointments.show', $appointment) }}" class="btn btn-sm btn-outline-primary">
                                 <i class="fas fa-eye me-1"></i>View
                             </a>
-                            
+
                             @if($appointment->canBeCancelled() && auth()->user()->isPatient())
                                 <form method="POST" action="{{ route('appointments.cancel', $appointment) }}" class="d-inline">
                                     @csrf
-                                    <button type="submit" class="btn btn-sm btn-outline-danger" 
+                                    <button type="submit" class="btn btn-sm btn-outline-danger"
                                             onclick="return confirm('Are you sure you want to cancel this appointment?')">
                                         <i class="fas fa-times me-1"></i>Cancel
                                     </button>
                                 </form>
                             @endif
-                            
+
                             @if($appointment->payment && $appointment->payment->status === 'pending' && auth()->user()->isPatient())
                                 <a href="{{ route('payments.show', $appointment) }}" class="btn btn-sm btn-success">
                                     <i class="fas fa-credit-card me-1"></i>Pay
